@@ -1,0 +1,842 @@
+{
+ "f1": {
+  "match": "Leeds United - Everton",
+  "league": "Premier League",
+  "kickoff": "22:00",
+  "date": "2027-01-01",
+  "tag": null,
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+  "home_form": [
+   "Î",
+   "V",
+   "Î",
+   "Î",
+   "V"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "Î",
+   "Î",
+   "V"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f2": {
+  "match": "Burnley - Sheffield United",
+  "league": "Championship",
+  "kickoff": "19:30",
+  "date": "2027-01-01",
+  "tag": null,
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+  "home_form": [
+   "Î",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "V",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f3": {
+  "match": "Brighton & Hove Albion - Manchester United",
+  "league": "Premier League",
+  "kickoff": "14:30",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+  "home_form": [
+   "V",
+   "V",
+   "Î",
+   "Î",
+   "V"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "Î",
+   "V",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f4": {
+  "match": "Arsenal - Ipswich Town",
+  "league": "Premier League",
+  "kickoff": "17:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+  "home_form": [
+   "Î",
+   "V",
+   "V",
+   "V",
+   "V"
+  ],
+  "away_form": [
+   "Î",
+   "V",
+   "Î",
+   "Î",
+   "V"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f5": {
+  "match": "Brentford - Crystal Palace",
+  "league": "Premier League",
+  "kickoff": "17:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+  "home_form": [
+   "V",
+   "Î",
+   "Î",
+   "Î",
+   "V"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "V",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f6": {
+  "match": "Liverpool - Coventry City",
+  "league": "Premier League",
+  "kickoff": "17:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+  "home_form": [
+   "V",
+   "Î",
+   "V",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f7": {
+  "match": "Nottingham Forest - Fulham",
+  "league": "Premier League",
+  "kickoff": "17:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+  "home_form": [
+   "Î",
+   "V",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f8": {
+  "match": "Sunderland - Hull City",
+  "league": "Premier League",
+  "kickoff": "17:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+  "home_form": [
+   "Î",
+   "Î",
+   "Î",
+   "V",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "Î",
+   "V",
+   "V"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f9": {
+  "match": "AFC Bournemouth - Aston Villa",
+  "league": "Premier League",
+  "kickoff": "19:30",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+  "home_form": [
+   "Î",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f10": {
+  "match": "Rayo Vallecano - Atlético Madrid",
+  "league": "La Liga",
+  "kickoff": "15:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+  "home_form": [
+   "Î",
+   "V",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "V",
+   "Î",
+   "V"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f11": {
+  "match": "Levante - Valencia",
+  "league": "La Liga",
+  "kickoff": "17:15",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+  "home_form": [
+   "Î",
+   "Î",
+   "V",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f12": {
+  "match": "Real Sociedad - Osasuna",
+  "league": "La Liga",
+  "kickoff": "19:30",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+  "home_form": [
+   "V",
+   "Î",
+   "V",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "V",
+   "V",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f13": {
+  "match": "Espanyol - Barcelona",
+  "league": "La Liga",
+  "kickoff": "22:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+  "home_form": [
+   "V",
+   "Î",
+   "Î",
+   "Î",
+   "V"
+  ],
+  "away_form": [
+   "V",
+   "V",
+   "V",
+   "V",
+   "V"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f14": {
+  "match": "Cagliari - Genoa",
+  "league": "Serie A",
+  "kickoff": "13:30",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+  "home_form": [
+   "V",
+   "V",
+   "V",
+   "Î",
+   "V"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f15": {
+  "match": "Fiorentina - Lazio",
+  "league": "Serie A",
+  "kickoff": "16:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+  "home_form": [
+   "Î",
+   "V",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "V",
+   "V",
+   "V"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f16": {
+  "match": "Torino - Venezia",
+  "league": "Serie A",
+  "kickoff": "16:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+  "home_form": [
+   "Î",
+   "Î",
+   "V",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f17": {
+  "match": "AS Roma - Frosinone",
+  "league": "Serie A",
+  "kickoff": "19:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+  "home_form": [
+   "Î",
+   "V",
+   "V",
+   "V",
+   "V"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "V",
+   "V",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f18": {
+  "match": "Monza - AC Milan",
+  "league": "Serie A",
+  "kickoff": "21:45",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+  "home_form": [
+   "V",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "Î",
+   "V",
+   "V"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f19": {
+  "match": "Brest - Marseille",
+  "league": "Ligue 1",
+  "kickoff": "18:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+  "home_form": [
+   "Î",
+   "Î",
+   "V",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "Î",
+   "Î",
+   "V"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f20": {
+  "match": "AS Monaco - Nice",
+  "league": "Ligue 1",
+  "kickoff": "22:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+  "home_form": [
+   "V",
+   "Î",
+   "V",
+   "V",
+   "V"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f21": {
+  "match": "Lorient - AJ Auxerre",
+  "league": "Ligue 1",
+  "kickoff": "22:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+  "home_form": [
+   "Î",
+   "Î",
+   "V",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "V",
+   "V",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f22": {
+  "match": "Toulouse - Angers",
+  "league": "Ligue 1",
+  "kickoff": "22:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+  "home_form": [
+   "V",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "Î",
+   "V",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f23": {
+  "match": "Troyes - Stade Rennais",
+  "league": "Ligue 1",
+  "kickoff": "22:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+  "home_form": [
+   "Î",
+   "Î",
+   "Î",
+   "V",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "V",
+   "V",
+   "V",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f24": {
+  "match": "Sporting CP - Santa Clara",
+  "league": "Liga Portugal",
+  "kickoff": "22:30",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+  "home_form": [
+   "V",
+   "V",
+   "V",
+   "V",
+   "Î"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "V",
+   "V",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f25": {
+  "match": "Dundee - Dundee United",
+  "league": "Scottish Premiership",
+  "kickoff": "14:30",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+  "home_form": [
+   "Î",
+   "Î",
+   "V",
+   "V",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "V",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f26": {
+  "match": "Falkirk - Hibernian",
+  "league": "Scottish Premiership",
+  "kickoff": "17:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
+  "home_form": [
+   "Î",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "V",
+   "V",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f27": {
+  "match": "Heart of Midlothian - Kilmarnock",
+  "league": "Scottish Premiership",
+  "kickoff": "17:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/260.png",
+  "home_form": [
+   "V",
+   "V",
+   "V",
+   "V",
+   "Î"
+  ],
+  "away_form": [
+   "Î",
+   "Î",
+   "Î",
+   "Î",
+   "Î"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ },
+ "f28": {
+  "match": "Motherwell - St Johnstone",
+  "league": "Scottish Premiership",
+  "kickoff": "17:00",
+  "date": "2027-01-02",
+  "tag": "Mâine",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/266.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/267.png",
+  "home_form": [
+   "Î",
+   "V",
+   "Î",
+   "Î",
+   "V"
+  ],
+  "away_form": [
+   "V",
+   "Î",
+   "Î",
+   "Î",
+   "V"
+  ],
+  "odds": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "over25": null,
+   "under25": null
+  }
+ }
+}
