@@ -252,29 +252,34 @@ def ask_pollinations(prompt: str) -> tuple[dict, list[dict], str]:
     return extract_json(text), [], f"Pollinations AI · gratuit ({actual})"
 
 
-def ask(prompt: str) -> tuple[dict, list[dict], str]:
-    """Încearcă furnizorii AI disponibili în ordine, terminând cu Pollinations gratuit (fără cheie)."""
-    forced = os.environ.get("AI_PROVIDER", "").strip().lower()
-    providers = []
-    if forced == "gemini":
-        providers = [lambda: ask_gemini(prompt, True), lambda: ask_gemini(prompt, False)]
-    elif forced == "groq":
-        providers = [lambda: ask_groq(prompt)]
-    elif forced == "openrouter":
-        providers = [lambda: ask_openrouter(prompt)]
-    elif forced == "pollinations":
-        providers = [lambda: ask_pollinations(prompt)]
-    else:
-        if os.environ.get("GEMINI_API_KEY", "").strip():
-            providers.append(lambda: ask_gemini(prompt, True))
-            providers.append(lambda: ask_gemini(prompt, False))
-        if os.environ.get("GROQ_API_KEY", "").strip():
-            providers.append(lambda: ask_groq(prompt))
-        if os.environ.get("OPENROUTER_API_KEY", "").strip():
-            providers.append(lambda: ask_openrouter(prompt))
-        # Implicit, mereu disponibil fără cheie:
-        providers.append(lambda: ask_pollinations(prompt))
+def ask_pollinations_model(prompt: str, model: str, label: str) -> tuple[dict, list[dict], str]:
+    """Pollinations cu model specificat."""
+    m = os.environ.get("POLLINATIONS_MODEL", "").strip() or model
+    body = {
+        "model": m,
+        "messages": [
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": prompt},
+        ],
+        "temperature": 0.3,
+        "jsonMode": True,
+    }
+    res = http_json("https://text.pollinations.ai/openai", body, timeout=150, retries=3)
+    choices = res.get("choices") or []
+    text = deep_get(choices[0], "message", "content", default="") if choices else ""
+    actual = res.get("model") or m
+    return extract_json(text), [], f"{label} ({actual})"
 
+
+def ask(prompt: str) -> tuple[dict, list[dict], str]:
+    """Incearca furnizorii AI gratuti in ordine (toti fara cheie API)."""
+    providers = [
+        lambda: ask_pollinations_model(prompt, "openai-fast", "Pollinations Fast"),
+        lambda: ask_pollinations_model(prompt, "openai", "Pollinations Deep"),
+        lambda: ask_pollinations_model(prompt, "llama", "Llama 3 gratuit"),
+        lambda: ask_pollinations_model(prompt, "deepseek", "DeepSeek gratuit"),
+        lambda: ask_pollinations_model(prompt, "mistral", "Mistral gratuit"),
+    ]
     errors = []
     for fn in providers:
         for parse_try in range(2):
@@ -287,9 +292,9 @@ def ask(prompt: str) -> tuple[dict, list[dict], str]:
                     continue
             except ApiError as e:
                 errors.append(str(e))
-                print("Furnizor indisponibil, încerc următorul:", e, file=sys.stderr)
+                print("Furnizor indisponibil, incerc urmatorul:", e, file=sys.stderr)
                 break
-    raise ApiError(" | ".join(errors) or "Niciun furnizor AI nu a răspuns.")
+    raise ApiError(" | ".join(errors) or "Niciun furnizor AI gratuit nu a raspuns.")
 
 
 def parse_espn_odds(comp: dict) -> dict:
