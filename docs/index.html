@@ -1,115 +1,216 @@
 <!doctype html>
 <html lang="ro">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sporting BET – biletele zilei</title>
-<meta name="description" content="Bilete de fotbal generate zilnic cu AI gratuit (Pollinations) după meciuri reale ESPN. Proiect demonstrativ.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>⚽</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sporting BET -- Biletele zilei cu AI gratuit și cote reale</title>
+  <meta name="description" content="Bilete de fotbal generate zilnic de AI gratuit (Pollinations AI / Gemini / Groq / OpenRouter) pe baza meciurilor și cotelor reale ESPN, cu verificare automată a rezultatelor.">
+  <meta name="theme-color" content="#0B1215">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230E1A1F'/><circle cx='16' cy='16' r='10' fill='none' stroke='%231DB96E' stroke-width='2.5'/><polygon points='16,10 21,14 19,20 13,20 11,14' fill='%23F5C518'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<!-- NAV -->
-<nav class="top-nav">
-  <div class="nav-inner">
-    <span class="logo">⚽ <strong>Sporting BET</strong></span>
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="bilete" role="tab" aria-selected="true">Bilete</button>
-      <button class="tab" data-tab="meciuri" role="tab" aria-selected="false">Meciuri &amp; Cote</button>
-      <button class="tab" data-tab="istoric" role="tab" aria-selected="false">Istoric &amp; Rată</button>
-    </div>
-    <button class="btn-gen-open" id="genOpen" aria-haspopup="dialog">⚡ Generează</button>
-  </div>
-</nav>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#bilete" class="brand" id="brand-home">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+          <rect width="38" height="38" rx="9" fill="#132227" stroke="#223A42"/>
+          <circle cx="19" cy="19" r="11.5" fill="none" stroke="#1DB96E" stroke-width="2"/>
+          <path d="M19 7.5v23M7.5 19h23" stroke="rgba(29,185,110,0.28)" stroke-width="1"/>
+          <polygon points="19,12.5 24.8,16.8 22.6,23.6 15.4,23.6 13.2,16.8" fill="#F5C518"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">SPORTING <em>BET</em></span>
+          <span class="brand-sub">Analiză AI · Cote reale ESPN</span>
+        </div>
+      </a>
 
-<!-- TAB: BILETE -->
-<div class="tab-panel active" id="panel-bilete">
-  <header class="hero">
-    <div class="wrap">
-      <h1 id="day-title">Se încarcă…</h1>
-      <p class="hero-sub" id="hero-sub"></p>
-      <div class="stake-row" id="stakeRow">
-        <span class="stake-label">Miză:</span>
-        <button class="stake-btn active" data-stake="25">25 RON</button>
-        <button class="stake-btn" data-stake="50">50 RON</button>
-        <button class="stake-btn" data-stake="100">100 RON</button>
-        <button class="stake-btn" data-stake="250">250 RON</button>
-      </div>
-      <div class="filter-row" id="filterRow">
-        <button class="filter-btn active" data-filter="all">Toate</button>
-        <button class="filter-btn" data-filter="safe">Sigur</button>
-        <button class="filter-btn" data-filter="balanced">Echilibrat</button>
-        <button class="filter-btn" data-filter="ambitious">Ambițios</button>
+      <nav class="nav-tabs" aria-label="Navigare principală">
+        <button class="nav-tab is-active" data-view="tickets" id="tab-tickets">
+          <span>Biletele zilei</span>
+        </button>
+        <button class="nav-tab" data-view="matches" id="tab-matches">
+          <span>Meciuri &amp; Cote</span>
+          <span class="nav-count" id="match-count" hidden>0</span>
+        </button>
+        <button class="nav-tab" data-view="history" id="tab-history">
+          <span>Istoric &amp; Rată</span>
+        </button>
+      </nav>
+
+      <div class="header-meta">
+        <span class="live-clock" id="ro-clock" title="Ora României">--:-- RO</span>
+        <button class="btn-ai-toggle" id="toggle-gen" aria-expanded="false" aria-controls="gen-panel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          <span>Generează</span>
+        </button>
       </div>
     </div>
   </header>
-  <main class="wrap">
-    <p id="banner" class="banner" hidden></p>
-    <div id="slips" class="slips" aria-live="polite"></div>
-    <p id="sources" class="sources"></p>
-    <button id="back" class="btn-back" hidden>← Înapoi la biletele de azi</button>
-  </main>
-</div>
 
-<!-- TAB: MECIURI & COTE -->
-<div class="tab-panel" id="panel-meciuri">
-  <main class="wrap">
-    <div class="fixtures-head">
-      <h2>Meciuri &amp; Cote</h2>
-      <input id="fixSearch" type="search" placeholder="Caută echipă sau ligă…" aria-label="Caută meci">
-    </div>
-    <div id="fixList" class="fix-list" aria-live="polite"></div>
-    <!-- Biletul meu -->
-    <aside class="my-slip-bar" id="mySlipBar" hidden>
-      <div class="my-slip-inner">
-        <strong>Biletul meu</strong>
-        <span id="mySlipCount">0 selecții</span>
-        <span id="mySlipOdds" class="my-odds">—</span>
-        <button id="mySlipCopy" class="btn-copy">Copiază</button>
-        <button id="mySlipClear" class="btn-clear">✕</button>
+  <main class="wrap main-content">
+    <!-- Expandable Free AI Generator Drawer -->
+    <section class="gen-panel" id="gen-panel" hidden aria-label="Generator AI gratuit">
+      <div class="gen-head">
+        <div>
+          <h2 class="gen-title">Generează bilete noi acum</h2>
+          <p class="gen-desc">Folosește implicit <strong>Pollinations AI gratuit (fără cheie API)</strong> cu meciurile și cotele reale de la ESPN. Opțional poți introduce propria cheie Gemini, Groq sau OpenRouter (rămâne doar în browser).</p>
+        </div>
+        <button class="btn-icon" id="close-gen" aria-label="Închide generatorul">&times;</button>
       </div>
-    </aside>
+
+      <div class="gen-controls">
+        <label class="field">
+          <span>Furnizor AI</span>
+          <select id="ai-provider">
+            <option value="pollinations">Pollinations AI -- Gratuit (fără cheie)</option>
+            <option value="gemini">Google Gemini (cheie AI Studio)</option>
+            <option value="groq">Groq -- Llama 3.3 (cheie gratuită)</option>
+            <option value="openrouter">OpenRouter -- :free (cheie gratuită)</option>
+          </select>
+        </label>
+
+        <label class="field" id="key-field" hidden>
+          <span id="key-label">Cheie API</span>
+          <input id="api-key" type="password" placeholder="Introdu cheia API" autocomplete="off">
+        </label>
+
+        <button class="btn-primary" id="btn-generate">
+          <span>Generează biletele</span>
+        </button>
+      </div>
+
+      <p class="gen-status" id="gen-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- VIEW 1: DAILY TICKETS -->
+    <section class="view is-active" id="view-tickets" aria-labelledby="day-title">
+      <div class="hero-strip">
+        <div class="hero-left">
+          <div class="date-row">
+            <button class="day-arrow" id="prev-day" title="Ziua anterioară" aria-label="Ziua anterioară">&#8592;</button>
+            <h1 id="day-title">Se încarcă biletele...</h1>
+            <button class="day-arrow" id="next-day" title="Ziua următoare" aria-label="Ziua următoare">&#8594;</button>
+          </div>
+          <p class="hero-sub" id="hero-sub">3 bilete analizate din meciuri și cote reale, verificate automat după fluierul final.</p>
+        </div>
+
+        <div class="hero-right">
+          <div class="stake-box" role="group" aria-label="Miză estimativă în RON">
+            <span class="stake-label">Miză</span>
+            <div class="stake-pills">
+              <button class="stake-pill" data-stake="25">25</button>
+              <button class="stake-pill is-active" data-stake="50">50</button>
+              <button class="stake-pill" data-stake="100">100</button>
+              <button class="stake-pill" data-stake="250">250</button>
+            </div>
+            <span class="stake-unit">RON</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" role="group" aria-label="Filtrează tipul biletului">
+          <button class="pill is-active" data-tier="all">Toate biletele</button>
+          <button class="pill" data-tier="safe">Sigur</button>
+          <button class="pill" data-tier="balanced">Echilibrat</button>
+          <button class="pill" data-tier="ambitious">Ambițios</button>
+        </div>
+        <div class="model-meta" id="model-meta"></div>
+      </div>
+
+      <div id="banner" class="notice" hidden></div>
+
+      <div id="slips" class="slips-grid" aria-live="polite"></div>
+
+      <div class="sources-bar" id="sources" hidden></div>
+    </section>
+
+    <!-- VIEW 2: UPCOMING MATCHES & CUSTOM SLIP BUILDER -->
+    <section class="view" id="view-matches" hidden aria-labelledby="matches-title">
+      <div class="section-head">
+        <div>
+          <h2 id="matches-title" class="section-title">Meciuri reale &amp; cote live</h2>
+          <p class="section-sub">Apasă pe orice cotă pentru a-ți construi propriul bilet în colțul din dreapta jos.</p>
+        </div>
+        <div class="match-filters">
+          <input id="match-search" class="search-input" type="search" placeholder="Caută echipă sau ligă..." aria-label="Caută echipă sau ligă">
+          <select id="league-filter" class="league-select" aria-label="Filtrează liga">
+            <option value="all">Toate ligile</option>
+          </select>
+        </div>
+      </div>
+      <div id="matches-list" class="matches-list"></div>
+    </section>
+
+    <!-- VIEW 3: HISTORY & PERFORMANCE -->
+    <section class="view" id="view-history" hidden aria-labelledby="hist-title">
+      <div class="section-head">
+        <div>
+          <h2 id="hist-title" class="section-title">Istoric &amp; rată reală de câștig</h2>
+          <p class="section-sub">Rezultatele se verifică automat din scorurile oficiale ESPN (timp regulamentar).</p>
+        </div>
+      </div>
+
+      <div id="stats" class="kpi-grid"></div>
+
+      <div class="chart-card" id="chart-card">
+        <h3 class="chart-title">Rată de succes pe categorie</h3>
+        <div id="win-chart" class="win-chart"></div>
+      </div>
+
+      <div class="history-card">
+        <h3 class="chart-title">Jurnal zilnic</h3>
+        <div id="days" class="days-list"></div>
+      </div>
+    </section>
   </main>
-</div>
 
-<!-- TAB: ISTORIC -->
-<div class="tab-panel" id="panel-istoric">
-  <main class="wrap">
-    <h2>Rată de câștig</h2>
-    <div id="kpi" class="kpi-row"></div>
-    <canvas id="winChart" height="160"></canvas>
-    <h2 style="margin-top:2rem">Jurnal zilnic</h2>
-    <div id="days" class="day-list"></div>
-  </main>
-</div>
-
-<!-- DRAWER: GENEREAZĂ -->
-<div class="drawer-overlay" id="drawerOverlay" hidden aria-modal="true" role="dialog" aria-label="Generează bilete">
-  <div class="drawer">
-    <button class="drawer-close" id="genClose" aria-label="Închide">✕</button>
-    <h2>Generează bilete acum</h2>
-    <p class="drawer-note">Implicit folosește <strong>Pollinations AI · gratuit</strong> — fără cont, fără cheie. Cheile salvate rămân doar în browserul tău (localStorage).</p>
-    <div class="provider-row">
-      <label><input type="radio" name="prov" value="pollinations" checked> Pollinations AI · gratuit</label>
-      <label><input type="radio" name="prov" value="gemini"> Gemini</label>
-      <label><input type="radio" name="prov" value="groq"> Groq</label>
-      <label><input type="radio" name="prov" value="openrouter"> OpenRouter</label>
+  <!-- Floating Custom Slip Builder -->
+  <aside class="builder" id="builder" hidden aria-label="Biletul meu personalizat">
+    <div class="builder-header" id="builder-toggle">
+      <div class="builder-title-row">
+        <span class="builder-badge" id="builder-count">0</span>
+        <strong>Biletul meu</strong>
+      </div>
+      <span class="builder-odds" id="builder-odds-head">1.00</span>
     </div>
-    <div id="keyRow" class="key-row" hidden>
-      <input id="apiKey" type="password" placeholder="Cheie API" autocomplete="off" aria-label="Cheie API">
-      <a id="keyLink" href="#" target="_blank" rel="noopener" class="key-hint">Obține cheie gratuită ↗</a>
+    <div class="builder-body" id="builder-body">
+      <ul class="builder-list" id="builder-list"></ul>
+      <div class="builder-foot">
+        <div class="builder-calc">
+          <label class="builder-stake">
+            <span>Miză (RON)</span>
+            <input type="number" id="builder-stake-input" min="1" max="100000" value="50">
+          </label>
+          <div class="builder-return">
+            <span>Câștig potențial</span>
+            <strong id="builder-return-val">0.00 RON</strong>
+          </div>
+        </div>
+        <div class="builder-actions">
+          <button class="btn-secondary" id="builder-clear">Golește</button>
+          <button class="btn-primary" id="builder-copy">Copiază bilet</button>
+        </div>
+      </div>
     </div>
-    <button id="genGo" class="btn-primary">⚡ Generează</button>
-    <p id="genStatus" role="status" class="gen-status"></p>
-  </div>
-</div>
+  </aside>
 
-<footer class="wrap footer-text">
-  Sporting BET este un proiect demonstrativ. Predicțiile vin de la un model AI și pot fi greșite. Nu reprezintă sfat financiar. Doar 18+. Pariurile pot crea dependență.
-</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>
+        <strong>Sporting BET</strong> este un proiect demonstrativ cu predicții generate de AI și cote orientative preluate din surse publice (ESPN / DraftKings). Nu constituie sfat financiar sau de pariere și nu garantează câștiguri.
+      </p>
+      <p class="footer-legal">18+ · Joacă responsabil. Pariurile pot crea dependență.</p>
+    </div>
+  </footer>
 </body>
 </html>
