@@ -3,40 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sporting BET: biletele zilei</title>
-<meta name="description" content="Bilete de fotbal generate zilnic de un AI după cercetare pe web, cu istoric real al rezultatelor. Proiect demonstrativ.">
+<title>Sporting BET – biletele zilei</title>
+<meta name="description" content="Bilete de fotbal generate zilnic cu AI gratuit (Pollinations) după meciuri reale ESPN. Proiect demonstrativ.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>⚽</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>Sporting BET</h1>
-  <p>Biletele zilei, generate de un AI după cercetare pe web. Rezultatele reale sunt verificate și afișate mai jos.</p>
-</div></header>
-<main class="wrap">
-  <section aria-labelledby="day-title">
-    <div class="head"><h2 id="day-title">Se încarcă</h2><button id="back" class="link" hidden>Înapoi la ultima zi</button></div>
-    <details class="gen"><summary>Generează acum</summary>
-      <p>Cheia Gemini rămâne doar în browserul tău. O iei gratuit de la aistudio.google.com/apikey.</p>
-      <input id="key" type="password" placeholder="Cheie Gemini" autocomplete="off" aria-label="Cheie Gemini">
-      <button id="go">Generează biletele</button> <span id="gstat" role="status"></span>
-    </details>
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="nav-inner">
+    <span class="logo">⚽ <strong>Sporting BET</strong></span>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="bilete" role="tab" aria-selected="true">Bilete</button>
+      <button class="tab" data-tab="meciuri" role="tab" aria-selected="false">Meciuri &amp; Cote</button>
+      <button class="tab" data-tab="istoric" role="tab" aria-selected="false">Istoric &amp; Rată</button>
+    </div>
+    <button class="btn-gen-open" id="genOpen" aria-haspopup="dialog">⚡ Generează</button>
+  </div>
+</nav>
+
+<!-- TAB: BILETE -->
+<div class="tab-panel active" id="panel-bilete">
+  <header class="hero">
+    <div class="wrap">
+      <h1 id="day-title">Se încarcă…</h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <div class="stake-row" id="stakeRow">
+        <span class="stake-label">Miză:</span>
+        <button class="stake-btn active" data-stake="25">25 RON</button>
+        <button class="stake-btn" data-stake="50">50 RON</button>
+        <button class="stake-btn" data-stake="100">100 RON</button>
+        <button class="stake-btn" data-stake="250">250 RON</button>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="filter-btn active" data-filter="all">Toate</button>
+        <button class="filter-btn" data-filter="safe">Sigur</button>
+        <button class="filter-btn" data-filter="balanced">Echilibrat</button>
+        <button class="filter-btn" data-filter="ambitious">Ambițios</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
     <p id="banner" class="banner" hidden></p>
     <div id="slips" class="slips" aria-live="polite"></div>
     <p id="sources" class="sources"></p>
-  </section>
-  <section aria-labelledby="hist-title">
-    <div class="head"><h2 id="hist-title">Rezultate reale</h2></div>
-    <div id="stats" class="stats"></div>
-    <div id="days"></div>
-  </section>
-</main>
-<footer class="wrap">
-  Sporting BET este un proiect demonstrativ. Predicțiile vin de la un model AI și pot fi greșite, iar cotele sunt orientative. Nu reprezintă sfat financiar și nu garantează câștiguri. Doar 18+. Pariurile pot crea dependență.
+    <button id="back" class="btn-back" hidden>← Înapoi la biletele de azi</button>
+  </main>
+</div>
+
+<!-- TAB: MECIURI & COTE -->
+<div class="tab-panel" id="panel-meciuri">
+  <main class="wrap">
+    <div class="fixtures-head">
+      <h2>Meciuri &amp; Cote</h2>
+      <input id="fixSearch" type="search" placeholder="Caută echipă sau ligă…" aria-label="Caută meci">
+    </div>
+    <div id="fixList" class="fix-list" aria-live="polite"></div>
+    <!-- Biletul meu -->
+    <aside class="my-slip-bar" id="mySlipBar" hidden>
+      <div class="my-slip-inner">
+        <strong>Biletul meu</strong>
+        <span id="mySlipCount">0 selecții</span>
+        <span id="mySlipOdds" class="my-odds">—</span>
+        <button id="mySlipCopy" class="btn-copy">Copiază</button>
+        <button id="mySlipClear" class="btn-clear">✕</button>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- TAB: ISTORIC -->
+<div class="tab-panel" id="panel-istoric">
+  <main class="wrap">
+    <h2>Rată de câștig</h2>
+    <div id="kpi" class="kpi-row"></div>
+    <canvas id="winChart" height="160"></canvas>
+    <h2 style="margin-top:2rem">Jurnal zilnic</h2>
+    <div id="days" class="day-list"></div>
+  </main>
+</div>
+
+<!-- DRAWER: GENEREAZĂ -->
+<div class="drawer-overlay" id="drawerOverlay" hidden aria-modal="true" role="dialog" aria-label="Generează bilete">
+  <div class="drawer">
+    <button class="drawer-close" id="genClose" aria-label="Închide">✕</button>
+    <h2>Generează bilete acum</h2>
+    <p class="drawer-note">Implicit folosește <strong>Pollinations AI · gratuit</strong> — fără cont, fără cheie. Cheile salvate rămân doar în browserul tău (localStorage).</p>
+    <div class="provider-row">
+      <label><input type="radio" name="prov" value="pollinations" checked> Pollinations AI · gratuit</label>
+      <label><input type="radio" name="prov" value="gemini"> Gemini</label>
+      <label><input type="radio" name="prov" value="groq"> Groq</label>
+      <label><input type="radio" name="prov" value="openrouter"> OpenRouter</label>
+    </div>
+    <div id="keyRow" class="key-row" hidden>
+      <input id="apiKey" type="password" placeholder="Cheie API" autocomplete="off" aria-label="Cheie API">
+      <a id="keyLink" href="#" target="_blank" rel="noopener" class="key-hint">Obține cheie gratuită ↗</a>
+    </div>
+    <button id="genGo" class="btn-primary">⚡ Generează</button>
+    <p id="genStatus" role="status" class="gen-status"></p>
+  </div>
+</div>
+
+<footer class="wrap footer-text">
+  Sporting BET este un proiect demonstrativ. Predicțiile vin de la un model AI și pot fi greșite. Nu reprezintă sfat financiar. Doar 18+. Pariurile pot crea dependență.
 </footer>
 </body>
 </html>

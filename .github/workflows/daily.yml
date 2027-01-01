@@ -1,8 +1,8 @@
-name: Sporting BET
+name: Sporting BET v2
 
 on:
   schedule:
-    - cron: "30 6 * * *" # 06:30 UTC = 08:30 / 09:30 ora României
+    - cron: "30 6 * * *"   # 06:30 UTC = 08:30 / 09:30 ora României
   workflow_dispatch:
     inputs:
       force:
@@ -33,9 +33,11 @@ jobs:
           python-version: "3.12"
       - name: Generează biletele
         env:
+          # Opțional – dacă nu e setat niciun secret, se folosește Pollinations AI gratuit
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          GEMINI_MODEL:   ${{ vars.GEMINI_MODEL }}
+          GROQ_API_KEY:   ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           FORCE: ${{ inputs.force && '1' || '0' }}
         run: python scripts/generate.py
       - name: Salvează datele
